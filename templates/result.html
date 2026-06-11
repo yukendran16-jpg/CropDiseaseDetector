@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+</head>
+<body>
+
+    <h1>Crop Disease Detection Result</h1>
+
+    <img src="{{ image_path }}" width="300">
+
+    <h2>Disease: {{ disease }}</h2>
+
+    <h3>Confidence: {{ confidence }}%</h3>
+
+    <h3>Treatment Suggestions</h3>
+
+    <ul>
+        {% for item in suggestions %}
+            <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+    <h3>About Disease</h3>
+
+<p>{{ info.description }}</p>
+
+<h3>Symptoms</h3>
+
+<p>{{ info.symptoms }}</p>
+  <br><br>
+
+<a href="/download-report">
+    Download PDF Report
+</a>
+
+    <br>
+    <a href="/">Predict Another Image</a>
+
+</body>
+</html>
